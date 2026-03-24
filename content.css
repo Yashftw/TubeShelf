@@ -1,0 +1,289 @@
+/* content.css — floating button + mini popup */
+
+#tubeshelf-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  max-width: 46px;
+  white-space: nowrap;
+  transition:
+    max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#tubeshelf-fab:hover {
+  max-width: 160px;
+  background: #cc0000;
+  box-shadow: 0 6px 24px rgba(255,0,0,0.35);
+}
+
+#tubeshelf-fab:active {
+  transform: scale(0.96);
+}
+
+#tubeshelf-fab svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+#tubeshelf-fab-label {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease 0.05s, transform 0.2s ease 0.05s;
+  pointer-events: none;
+}
+
+#tubeshelf-fab:hover #tubeshelf-fab-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* backdrop */
+#tubeshelf-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+}
+
+/* popup */
+#tubeshelf-popup {
+  position: fixed;
+  bottom: 88px;
+  right: 28px;
+  z-index: 9999;
+  width: 320px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.10);
+  overflow: hidden;
+  font-family: 'Roboto', sans-serif;
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  animation: ts-popup-in 0.22s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+@keyframes ts-popup-in {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* header */
+#tubeshelf-popup-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+#tubeshelf-popup-thumb {
+  width: 80px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: #e5e5e5;
+}
+
+#tubeshelf-popup-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0f0f0f;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* section label */
+#tubeshelf-popup-label {
+  padding: 10px 14px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #909090;
+}
+
+/* library list */
+#tubeshelf-library-list {
+  max-height: 210px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e0e0e0 transparent;
+}
+
+#tubeshelf-library-list::-webkit-scrollbar { width: 4px; }
+#tubeshelf-library-list::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 4px; }
+
+/* library row */
+.ts-lib-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  transition: background 0.15s;
+}
+
+.ts-lib-row:hover { background: #f7f7f7; }
+
+.ts-lib-name {
+  font-size: 13px;
+  color: #0f0f0f;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 8px;
+}
+
+.ts-save-btn {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.ts-save-btn.unsaved { background: #ff0000; color: #fff; }
+.ts-save-btn.unsaved:hover { background: #cc0000; }
+.ts-save-btn.unsaved:active { transform: scale(0.95); }
+.ts-save-btn.saved { background: #e8f5e9; color: #2e7d32; pointer-events: none; }
+.ts-save-btn.loading { background: #f0f0f0; color: #909090; pointer-events: none; }
+
+@keyframes ts-row-flash {
+  0% { background: #e8f5e9; }
+  100% { background: transparent; }
+}
+.ts-lib-row.just-saved { animation: ts-row-flash 0.6s ease forwards; }
+
+/* footer */
+#tubeshelf-popup-footer {
+  border-top: 1px solid #f0f0f0;
+  padding: 10px 14px;
+}
+
+#tubeshelf-new-lib-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#tubeshelf-add-lib-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  width: 100%;
+  background: none;
+  border: 1.5px dashed #d0d0d0;
+  border-radius: 8px;
+  color: #606060;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+#tubeshelf-add-lib-btn:hover { border-color: #ff0000; color: #ff0000; background: #fff5f5; }
+
+#tubeshelf-new-lib-input {
+  display: none;
+  flex: 1;
+  padding: 7px 10px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: 'Roboto', sans-serif;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#tubeshelf-new-lib-input:focus { border-color: #ff0000; }
+#tubeshelf-new-lib-input::placeholder { color: #b0b0b0; }
+
+#tubeshelf-new-lib-confirm {
+  display: none;
+  flex-shrink: 0;
+  padding: 7px 12px;
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  cursor: pointer;
+}
+
+#tubeshelf-new-lib-confirm:hover { background: #cc0000; }
+
+/* toast */
+#tubeshelf-toast {
+  position: fixed;
+  bottom: 90px;
+  right: 28px;
+  z-index: 10000;
+  padding: 10px 16px;
+  background: #0f0f0f;
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+#tubeshelf-toast.show { opacity: 1; transform: translateY(0); }
+#tubeshelf-toast.error { background: #c62828; }
+
+/* spinner */
+.ts-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  color: #909090;
+  font-size: 12px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.ts-spinner::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #ff0000;
+  border-radius: 50%;
+  animation: ts-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ts-spin { to { transform: rotate(360deg); } }
